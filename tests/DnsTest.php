@@ -3,6 +3,28 @@
 use phasync\Net\Dns;
 use phasync\Net\DnsRecordType;
 
+
+/**
+ * Tests that resolve a real name need the network: skip, with the reason, when the system's own
+ * resolver cannot resolve it either (a CI runner's resolver hiccup is not a bug of Dns). When
+ * the system resolves it and Dns does not, the test still fails.
+ */
+function needsDns(): void
+{
+    \set_error_handler(static fn () => true); // the probe's own warnings are not the test's
+    try {
+        for ($try = 0; $try < 3; ++$try) {
+            if (\checkdnsrr('google.com', 'A')) {
+                return;
+            }
+            \usleep(200000);
+        }
+    } finally {
+        \restore_error_handler();
+    }
+    test()->markTestSkipped('needs DNS: the system resolver cannot resolve google.com');
+}
+
 test('Dns resolves localhost from hosts file', function () {
     Dns::clearCache();
     $ip = Dns::resolve('localhost');
@@ -36,6 +58,7 @@ test('Dns returns null for IPv6 when requesting A', function () {
 });
 
 test('Dns resolves real hostname', function () {
+    needsDns();
     phasync::run(function () {
         Dns::clearCache();
         $ip = Dns::resolve('google.com', DnsRecordType::A, 5.0);
@@ -45,6 +68,7 @@ test('Dns resolves real hostname', function () {
 });
 
 test('Dns resolves real hostname AAAA', function () {
+    needsDns();
     phasync::run(function () {
         Dns::clearCache();
         $ip = Dns::resolve('google.com', DnsRecordType::AAAA, 5.0);
@@ -56,6 +80,7 @@ test('Dns resolves real hostname AAAA', function () {
 });
 
 test('Dns caches results', function () {
+    needsDns();
     phasync::run(function () {
         Dns::clearCache();
 
@@ -70,7 +95,7 @@ test('Dns caches results', function () {
         // resolve() picks one of several records at random, so check it came from the cache
         expect($all)->toContain($ip);
         expect($second)->toBeLessThan($first); // Cache should be faster
-        expect($second)->toBeLessThan(0.001); // Should be nearly instant
+        expect($second)->toBeLessThan(0.01); // Should be nearly instant (generous: CI runs with coverage)
     });
 });
 
@@ -82,6 +107,7 @@ test('Dns returns null for invalid hostname', function () {
 });
 
 test('Dns resolveAll returns array of IPs', function () {
+    needsDns();
     phasync::run(function () {
         Dns::clearCache();
         $ips = Dns::resolveAll('google.com', DnsRecordType::A, 5.0);
