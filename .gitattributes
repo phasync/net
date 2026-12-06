@@ -1,3 +1,9 @@
 /benchmarking export-ignore
 /tests export-ignore
 /.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/phpunit.xml export-ignore
+/composer.lock export-ignore
+/native-node-server.js export-ignore
+/native-php-server.php export-ignore
