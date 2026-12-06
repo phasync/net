@@ -16,6 +16,8 @@ stream function and library works with them.
 composer require phasync/net
 ```
 
+PHP 8.2 to 8.6.
+
 For production, also see [the phasync extension](#the-phasync-extension) and
 [JIT](#jit).
 
