@@ -3,6 +3,7 @@
 ## Unreleased
 
 - Tests: the DNS tests that resolve a real name skip, with the reason, when the system's own resolver cannot resolve it either; the cache test's bound is 10 ms. CI tests PHP 8.6 with phasync 2.1.0.
+- README: the PHP versions it runs on, 8.2 to 8.6.
 
 ## 2.0.2 (2026-10-30)
 
