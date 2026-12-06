@@ -1,6 +1,13 @@
 {
     "name": "phasync/net",
     "description": "TCP, UDP and Unix socket networking for PHP using phasync coroutines.",
+    "keywords": ["tcp", "udp", "unix-socket", "networking", "server", "async", "coroutines", "phasync"],
+    "homepage": "https://github.com/phasync/net",
+    "support": {
+        "issues": "https://github.com/phasync/net/issues",
+        "source": "https://github.com/phasync/net",
+        "docs": "https://github.com/phasync/net#readme"
+    },
     "type": "library",
     "license": "MIT",
     "autoload": {
