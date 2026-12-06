@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c137fb49cb8b5824af550e69f2f59c2f",
+    "content-hash": "32e92ee0f937a8a120486e43c3c876e8",
     "packages": [
         {
             "name": "fiber-interop/scope",
